@@ -1,5 +1,5 @@
 
-name: Extract Updated ProposalPilot ZIP
+name: Extract and Update Repository
 
 on:
   workflow_dispatch:
@@ -27,6 +27,9 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
           git add -A
-          git commit -m "Update ProposalPilot with all 10 proposal references" || echo "No changes to commit"
+          git reset -- .github/workflows/
+
+          git commit -m "Update ProposalPilot with all 10 proposals" || echo "No changes to commit"
           git push
